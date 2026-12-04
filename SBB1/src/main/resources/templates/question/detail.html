@@ -41,17 +41,18 @@
 
             <!-- 질문 수정 / 삭제 버튼 -->
             <div class="my-3">
-                <a th:href="@{|/question/modify/${question.id}|}"
-                   class="btn btn-sm btn-outline-primary"
+                <a class="btn btn-sm btn-outline-primary"
+                   th:href="@{|/question/modify/${question.id}|}"
                    sec:authorize="isAuthenticated()"
                    th:if="${question.author != null and
                   #authentication.getPrincipal().getUsername() == question.author.username}"
                    th:text="수정">수정
                 </a>
                 <!-- 페이지 이동없이 삭제 -->
-                <a  href="javascript:void(0);"
+                <a class="delete btn btn-sm btn-outline-primary"
+                    href="javascript:void(0);"
                     th:data-uri="@{|/question/delete/${question.id}|}"
-                    class="delete btn btn-sm btn-outline-danger"
+
                     sec:authorize="isAuthenticated()"
                     th:if="${question.author != null and #authentication.getPrincipal().getUsername() == question.author.username}"
                     th:text="삭제">삭제
@@ -103,9 +104,10 @@
                 </div>
 
                 <!-- 답변 수정/삭제 버튼 추가 -->
-                <div class="my-3">
+                <div>
                     <!-- 답변 수정 버튼 -->
-                    <a th:href="@{|/answer/modify/${answer.id}|}"
+                    <a class="btn btn-sm btn-outline-primary"
+                       th:href="@{|/answer/modify/${answer.id}|}"
 
                        sec:authorize="isAuthenticated()"
                        th:if="${answer.author != null and #authentication.getPrincipal().getUsername() == answer.author.username}"
@@ -170,10 +172,9 @@
         </div>
     </div>
 </div>
-
 <th:block layout:fragment="script">
     <script type="text/javascript">
-        $(document).ready(function () {
+        $(function () {
             // 삭제 버튼 클릭 이벤트
             $('.delete').click(function () {
                 if (confirm('정말 삭제하시겠습니까?')) {
@@ -181,9 +182,7 @@
                     window.location.href = uri;
                 }
             });
-
         });
     </script>
 </th:block>
-
 </html>

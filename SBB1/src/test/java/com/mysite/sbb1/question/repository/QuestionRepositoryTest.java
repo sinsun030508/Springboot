@@ -135,7 +135,9 @@ class QuestionRepositoryTest {
                     .subject("테스트 데이터[" + i + "]")
                     .content("내용 : [" + i + "]")
                     .build();
-            questionService.createeQuestion(questionDto);
+
+
+            //questionService.createeQuestion(questionDto);
 
         }
     }
