@@ -102,6 +102,8 @@ public class QuestionController {
         return "question/inputForm";
     }
 
+
+
     // 질문 수정하기
     @PreAuthorize("isAuthenticated()") // 로그인한 사용자만 접근 가능
     @PostMapping("/modify/{id}")
@@ -137,7 +139,7 @@ public class QuestionController {
 
         questionService.delete(question);
 
-        return "redirect:/";
+        return "redirect:/question/list";
     }
 
 }
