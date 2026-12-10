@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public class AuditorAwareImple implements AuditorAware<String> {
 
-    @Override
+    @Override  // 부모/인터페이스의 메서드를 재정의
     public Optional<String> getCurrentAuditor() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 

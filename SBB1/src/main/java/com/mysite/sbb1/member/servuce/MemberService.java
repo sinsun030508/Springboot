@@ -20,15 +20,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-@Service
-@RequiredArgsConstructor
+@Service  // 비즈니스 로직을 담당하는 서비스 빈으로 등록
+@RequiredArgsConstructor  // final 필드 생성자 자동 생성 → 의존성 주입(Lombok)
 public class MemberService implements UserDetailsService {
 
     private final MemberRepository memberRepository;
 
     private final PasswordEncoder passwordEncoder;
 
-    public void createMember(@Valid MemberDto memberDto) {
+    public void createMember(@Valid MemberDto memberDto) {  // DTO의 검증 애노테이션 실행(결과는 BindingResult에 담김)
         Member member = new Member().builder()
                 .username(memberDto.getUsername())
                 .password(passwordEncoder.encode(memberDto.getPassword1()))
@@ -41,7 +41,7 @@ public class MemberService implements UserDetailsService {
 
     }
 
-    @Override
+    @Override  // 부모/인터페이스의 메서드를 재정의
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         Optional<Member> loginMember = memberRepository.findByusername(username);
         if (loginMember.isEmpty()) {

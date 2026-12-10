@@ -22,10 +22,10 @@ import org.springframework.web.server.ResponseStatusException;
 import java.security.Principal;
 import java.time.LocalDateTime;
 
-@Controller
-@RequiredArgsConstructor
-@RequestMapping("/answer")
-@Slf4j
+@Controller  // 웹 요청을 처리하고 뷰(HTML) 이름을 반환하는 컨트롤러
+@RequiredArgsConstructor  // final 필드 생성자 자동 생성 → 의존성 주입(Lombok)
+@RequestMapping("/answer")  // 이 컨트롤러의 공통 URL 경로 지정
+@Slf4j  // 로그 객체 log 자동 생성(Lombok)
 public class AnswerController {
 
     private final QuestionService questionService;
@@ -33,8 +33,8 @@ public class AnswerController {
     private final MemberService memberService;
 
     @PreAuthorize("isAuthenticated()") // 로그인한 사용자만 접근 가능
-    @PostMapping("/modify/{id}")
-    public String modifyAnswer(@PathVariable("id") Long id,
+    @PostMapping("/modify/{id}")  // POST 요청(폼 전송 등)을 이 메서드와 연결
+    public String modifyAnswer(@PathVariable("id") Long id,  // URL 경로의 {값}을 파라미터로 받음
                                @Valid AnswerDto answerDto, // 폼에 자동 전달할 DTO
                                BindingResult bindingResult,
                                Principal principal) { // 현재 로그인한 사용자 정보
@@ -59,10 +59,10 @@ public class AnswerController {
 
 
     //@PathVariable 경로 변수
-    @PreAuthorize("isAuthenticated()")
-    @GetMapping("/modify/{id}")
-    public String modify(@PathVariable("id") Long id,
-                         @Valid AnswerDto answerDto,
+    @PreAuthorize("isAuthenticated()")  // 메서드 실행 전 권한 검사(로그인 여부 등)
+    @GetMapping("/modify/{id}")  // GET 요청을 이 메서드와 연결
+    public String modify(@PathVariable("id") Long id,  // URL 경로의 {값}을 파라미터로 받음
+                         @Valid AnswerDto answerDto,  // DTO의 검증 애노테이션 실행(결과는 BindingResult에 담김)
                          BindingResult bindingResult,
                          Principal principal) {
 
@@ -79,9 +79,9 @@ public class AnswerController {
     }
 
     @PreAuthorize("isAuthenticated()") // 로그인한 사용자만 접근 가능
-    @PostMapping("/create/{id}")
-    public String createAnswer(@PathVariable("id") Long id,
-                               @Valid AnswerDto answerDto,
+    @PostMapping("/create/{id}")  // POST 요청(폼 전송 등)을 이 메서드와 연결
+    public String createAnswer(@PathVariable("id") Long id,  // URL 경로의 {값}을 파라미터로 받음
+                               @Valid AnswerDto answerDto,  // DTO의 검증 애노테이션 실행(결과는 BindingResult에 담김)
                                BindingResult bindingResult,
                                Principal principal, // 현재 로그인한 사용자 정보(추가)
                                Model model ){
@@ -105,8 +105,8 @@ public class AnswerController {
 
 
     @PreAuthorize("isAuthenticated()") // 로그인한 사용자만 접근 가능
-    @GetMapping("/delete/{id}")
-    public String deleteAnswer(@PathVariable("id") Long id, Principal principal) {
+    @GetMapping("/delete/{id}")  // GET 요청을 이 메서드와 연결
+    public String deleteAnswer(@PathVariable("id") Long id, Principal principal) {  // URL 경로의 {값}을 파라미터로 받음
         Answer answer = answerService.getAnswer(id);
 
         if (!answer.getAuthor().getUsername().equals(principal.getName())) {
