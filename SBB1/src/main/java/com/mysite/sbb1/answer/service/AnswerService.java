@@ -16,9 +16,9 @@ import java.time.LocalDateTime;
 /**
  * 답변 관련 비즈니스 로직을 처리하는 서비스 (DB 저장은 AnswerRespository를 통해 처리)
  */
-@Service
-@RequiredArgsConstructor
-@Slf4j
+@Service  // 비즈니스 로직을 담당하는 서비스 빈으로 등록
+@RequiredArgsConstructor  // final 필드 생성자 자동 생성 → 의존성 주입(Lombok)
+@Slf4j  // 로그 객체 log 자동 생성(Lombok)
 public class AnswerService {
 
     private final AnswerRespository answerRespository;

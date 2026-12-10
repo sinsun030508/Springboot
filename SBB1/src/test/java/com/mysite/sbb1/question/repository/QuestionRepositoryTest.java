@@ -20,17 +20,17 @@ import static org.junit.jupiter.api.Assertions.*;
  * - 3주차 JPA 쿼리 메서드 연습용
  * - id, 개수를 검사하는 테스트가 많아서 DB가 비어 있는 상태에서 위에서부터 하나씩 실행해야 함
  */
-@SpringBootTest
+@SpringBootTest  // 스프링 컨텍스트를 띄워 통합 테스트 실행
 class QuestionRepositoryTest {
 
     @Autowired  //에너테이션을 통해 스프링 의존성 주입기능 사용
     private QuestionRepository questionRepository;//di 디펜던지 인덱서 자동 객체 생성
 
-    @Autowired
+    @Autowired  // 스프링이 빈을 자동 주입
     private QuestionService questionService;
 
     // 테스트 환경이 정상 동작하는지 확인하는 연습용 테스트
-    @Test
+    @Test  // 테스트 메서드 표시
     void test(){
         System.out.println("=========== 스프링부트 테스트 연습.");
     }
@@ -41,7 +41,7 @@ class QuestionRepositoryTest {
      * - q2 : @Builder 방식으로 객체 생성
      * - @Transactional을 붙이면 테스트가 끝난 뒤 저장한 내용이 롤백(취소)됨
      */
-    @Test
+    @Test  // 테스트 메서드 표시
     //@Transactional //롤백
 
     void testSave(){
@@ -64,7 +64,7 @@ class QuestionRepositoryTest {
     }
 
     // 전체 질문 조회 : 저장된 질문이 2개인지 확인
-    @Test
+    @Test  // 테스트 메서드 표시
     void testFindAll(){
         List<Question> questionList = questionRepository.findAll();
         //System.out.println("============= questionList : " + questionList);
@@ -77,7 +77,7 @@ class QuestionRepositoryTest {
      * 1) Optional의 isPresent()로 값이 있는지 직접 확인
      * 2) orElseThrow()로 값이 없으면 바로 예외 발생
      */
-    @Test
+    @Test  // 테스트 메서드 표시
     void testFindById(){
         Optional<Question> res = questionRepository.findById(1L);
         if(res.isPresent()){
@@ -93,7 +93,7 @@ class QuestionRepositoryTest {
     }
     //findbySubject
     // 제목으로 질문 조회 → 1번 질문인지 확인
-    @Test
+    @Test  // 테스트 메서드 표시
     void testFindBySubject(){
         Question question = questionRepository.findBySubject("sbb가 무엇인가요?");
         assertEquals(1, question.getId());
@@ -101,7 +101,7 @@ class QuestionRepositoryTest {
     }
     //findBySubjectAndContent 메서드
     // 제목 + 내용으로 질문 조회 → 2번 질문인지 확인
-    @Test
+    @Test  // 테스트 메서드 표시
     void testfindBySubjectAndContent(){
         Question question = questionRepository.findBySubjectAndContent("테스트 제목 입니다.", "테스트 입력 내용 입니다.")
                 .orElseThrow(() -> new EntityNotFoundException("없어요!!"));
@@ -110,14 +110,14 @@ class QuestionRepositoryTest {
     }
 //findBySubjectLike
     // 제목에 "sbb"가 들어간 질문 조회 (%는 아무 글자나 와도 된다는 뜻)
-    @Test
+    @Test  // 테스트 메서드 표시
     void testfindBySubjectLike(){
         List<Question> questionList = questionRepository.findBySubjectLike("%sbb%");
         assertEquals(1, questionList.size());
     }
 
     // 질문 수정 : 조회한 엔티티의 값을 바꾸고 다시 save()하면 UPDATE 쿼리가 실행됨
-    @Test
+    @Test  // 테스트 메서드 표시
     void testUpdate(){
         Question question = questionRepository.findById(2L).orElseThrow(() -> new EntityNotFoundException("없음!!"));
 
@@ -128,7 +128,7 @@ class QuestionRepositoryTest {
     }
 
     // 페이징 테스트용 데이터 300개 생성 (서비스의 질문 등록 기능 사용)
-    @Test
+    @Test  // 테스트 메서드 표시
     void testManyData(){
         for (int i = 0; i < 300; i++) {
             QuestionDto questionDto =  QuestionDto.builder()

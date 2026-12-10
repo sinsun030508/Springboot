@@ -23,8 +23,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-@Service
-@RequiredArgsConstructor
+@Service  // 비즈니스 로직을 담당하는 서비스 빈으로 등록
+@RequiredArgsConstructor  // final 필드 생성자 자동 생성 → 의존성 주입(Lombok)
 public class QuestionService {
 
     private final QuestionRepository questionRepository;

@@ -15,7 +15,7 @@ import java.util.Optional;
  *   직접 구현하지 않아도 자동으로 사용할 수 있음
  * - 메서드 이름 규칙(findBy + 필드명)만 지키면 스프링이 SQL을 자동으로 만들어 줌
  */
-@Repository
+@Repository  // DB 접근을 담당하는 리포지토리 빈으로 등록
 
 public interface QuestionRepository extends JpaRepository<Question, Long> {
 

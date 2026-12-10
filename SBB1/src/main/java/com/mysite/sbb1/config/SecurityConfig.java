@@ -12,14 +12,14 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
-@Configuration
-@EnableWebSecurity
+@Configuration  // 스프링 설정 클래스로 등록
+@EnableWebSecurity  // 스프링 시큐리티 웹 보안 활성화
 
 @EnableMethodSecurity(prePostEnabled = true)  // @PreAuthorize 애노테이션을 메서드 단위로 사용하기 위해 필요
 
 public class SecurityConfig {
 
-    @Bean
+    @Bean  // 반환 객체를 스프링 빈으로 등록
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
         http.formLogin(form -> form
@@ -45,12 +45,12 @@ public class SecurityConfig {
         return http.build();
     }
 
-    @Bean
+    @Bean  // 반환 객체를 스프링 빈으로 등록
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    @Bean
+    @Bean  // 반환 객체를 스프링 빈으로 등록
     public AuthenticationManager authenticationManager(
             AuthenticationConfiguration authenticationConfiguration) throws Exception {
         return authenticationConfiguration.getAuthenticationManager();

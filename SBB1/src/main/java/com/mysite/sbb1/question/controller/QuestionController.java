@@ -23,26 +23,26 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.security.Principal;
 import java.util.List;
 
-@Controller
-@Slf4j
-@RequestMapping("/question")
-@RequiredArgsConstructor
+@Controller  // 웹 요청을 처리하고 뷰(HTML) 이름을 반환하는 컨트롤러
+@Slf4j  // 로그 객체 log 자동 생성(Lombok)
+@RequestMapping("/question")  // 이 컨트롤러의 공통 URL 경로 지정
+@RequiredArgsConstructor  // final 필드 생성자 자동 생성 → 의존성 주입(Lombok)
 public class QuestionController {
 
     private final QuestionService questionService;
     private final MemberService memberService;
 
-    @GetMapping("/list")
+    @GetMapping("/list")  // GET 요청을 이 메서드와 연결
     public String list(Model model,
-                       @RequestParam(value = "page", defaultValue="0") int page) {
+                       @RequestParam(value = "page", defaultValue="0") int page) {  // 쿼리스트링/폼 파라미터를 받음
         Page<Question> paging = questionService.getList(page);
         log.info("==========> paging : {}", paging);
         model.addAttribute("paging", paging);
         return "question/list";
     }
 
-    @GetMapping("/{id}")
-    public String detail(@PathVariable("id") Long id,
+    @GetMapping("/{id}")  // GET 요청을 이 메서드와 연결
+    public String detail(@PathVariable("id") Long id,  // URL 경로의 {값}을 파라미터로 받음
                          AnswerDto answerDto,
                          Model model) {
         log.info("=====> id : {}", id);
@@ -53,7 +53,7 @@ public class QuestionController {
 
 
     @PreAuthorize("isAuthenticated()") // 로그인한 사용자만 접근 가능
-    @GetMapping("/create")
+    @GetMapping("/create")  // GET 요청을 이 메서드와 연결
     public String createInputForm(QuestionDto questionDto) {
         return "question/inputForm";
     }
@@ -68,8 +68,8 @@ public class QuestionController {
 //    }
 
     @PreAuthorize("isAuthenticated()") // 로그인한 사용자만 접근 가능 --> 스프링 시큐리티 설정 필요
-    @PostMapping("/create")
-    public String createQeustion(@Valid QuestionDto questionDto,
+    @PostMapping("/create")  // POST 요청(폼 전송 등)을 이 메서드와 연결
+    public String createQeustion(@Valid QuestionDto questionDto,  // DTO의 검증 애노테이션 실행(결과는 BindingResult에 담김)
                                  BindingResult bindingResult,
                                  Principal principal){ // 현재 로그인한 사용자 정보
 
@@ -87,8 +87,8 @@ public class QuestionController {
 
     // 질문 수정을 위해 입력 폼으로 이동
     @PreAuthorize("isAuthenticated()") // 로그인한 사용자만 접근 가능
-    @GetMapping("/modify/{id}")
-    public String modifyQuestion(@PathVariable("id") Long id, QuestionDto questionDto, Principal principal) {
+    @GetMapping("/modify/{id}")  // GET 요청을 이 메서드와 연결
+    public String modifyQuestion(@PathVariable("id") Long id, QuestionDto questionDto, Principal principal) {  // URL 경로의 {값}을 파라미터로 받음
 
         Question question = questionService.getQuestion(id);
 
@@ -106,9 +106,9 @@ public class QuestionController {
 
     // 질문 수정하기
     @PreAuthorize("isAuthenticated()") // 로그인한 사용자만 접근 가능
-    @PostMapping("/modify/{id}")
-    public String modifyQuestion(@PathVariable("id") Long id,
-                                 @Valid QuestionDto questionDto,
+    @PostMapping("/modify/{id}")  // POST 요청(폼 전송 등)을 이 메서드와 연결
+    public String modifyQuestion(@PathVariable("id") Long id,  // URL 경로의 {값}을 파라미터로 받음
+                                 @Valid QuestionDto questionDto,  // DTO의 검증 애노테이션 실행(결과는 BindingResult에 담김)
                                  BindingResult bindingResult,
                                  Principal principal) {
         if (bindingResult.hasErrors()) {
@@ -127,8 +127,8 @@ public class QuestionController {
 
     // 질문 삭제하기
     @PreAuthorize("isAuthenticated()") // 로그인한 사용자만 접근 가능
-    @GetMapping("/delete/{id}")
-    public String deleteQuestion(@PathVariable("id") Long id, Principal principal) {
+    @GetMapping("/delete/{id}")  // GET 요청을 이 메서드와 연결
+    public String deleteQuestion(@PathVariable("id") Long id, Principal principal) {  // URL 경로의 {값}을 파라미터로 받음
 
         Question question = questionService.getQuestion(id);
 

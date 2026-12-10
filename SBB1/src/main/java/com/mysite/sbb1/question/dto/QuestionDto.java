@@ -15,15 +15,15 @@ import lombok.NoArgsConstructor;
  *   실패하면 message 내용이 화면에 에러로 표시됨
  */
 @Data   //getter,setter등등 기능 사용
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
+@NoArgsConstructor  // 기본(파라미터 없는) 생성자 자동 생성(Lombok)
+@AllArgsConstructor  // 모든 필드를 받는 생성자 자동 생성(Lombok)
+@Builder  // 빌더 패턴으로 객체 생성 가능(Lombok)
 
 public class QuestionDto {
     @NotEmpty(message = "제목은 필수 항목입니다.")   //null, 빈 문자열("") 허용 안함
     @Size(max = 150, message = "제목은 150자 이하여야 합니다.")  // 최대 길이 검사
     private String subject;
 
-    @NotEmpty(message = "내용은 필수 항목입니다.")
+    @NotEmpty(message = "내용은 필수 항목입니다.")  // null과 빈 문자열("") 허용 안 함
     private String content;
 }
